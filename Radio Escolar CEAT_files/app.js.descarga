@@ -1,0 +1,160 @@
+const STREAM_URL = "https://sonic-us.arkeo.cl/8516/stream";
+const METADATA_API = "https://sonic-us.arkeo.cl/8516/json";
+
+const $ = (sel) => document.querySelector(sel);
+
+const audio = $("#radio");
+const playBtn = $("#playBtn");
+const vol = $("#volume");
+const statusEl = $("#status");
+
+const npTitle = $("#np-title");
+const npSubtitle = $("#np-subtitle");
+const listenersEl = $("#listeners"); 
+
+$("#year").textContent = new Date().getFullYear();
+
+let metadataInterval;
+let fadeInterval;
+let reconnectTimeout; 
+
+const FADE_STEP = 0.05; 
+const FADE_TIME_MS = 100; 
+
+audio.src = STREAM_URL;
+
+// ===============================================
+// FUNCIÓN DE FADE-IN Y FADE-OUT
+// ===============================================
+
+function fadeIn() {
+    const targetVolume = Number(vol.value);
+    audio.volume = 0;
+    audio.play();
+    
+    clearInterval(fadeInterval);
+    fadeInterval = setInterval(() => {
+        if (audio.volume < targetVolume) {
+            audio.volume = Math.min(targetVolume, audio.volume + FADE_STEP);
+        } else {
+            clearInterval(fadeInterval);
+            audio.volume = targetVolume;
+        }
+    }, FADE_TIME_MS);
+}
+
+function fadeOut() {
+    clearInterval(fadeInterval);
+    fadeInterval = setInterval(() => {
+        if (audio.volume > FADE_STEP) {
+            audio.volume -= FADE_STEP;
+        } else {
+            clearInterval(fadeInterval);
+            audio.pause();
+            audio.volume = Number(vol.value); 
+            
+            playBtn.textContent = "▶︎ Reproducir";
+            playBtn.setAttribute("aria-pressed", "false");
+            statusEl.textContent = "Pausado";
+            
+            clearInterval(metadataInterval); 
+        }
+    }, FADE_TIME_MS);
+}
+
+
+// ===============================================
+// FUNCIÓN DE METADATOS (AHORA SUENA Y OYENTES)
+// ===============================================
+
+function updateNowPlaying() {
+    if (audio.paused && !metadataInterval) return;
+
+    fetch(METADATA_API)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const source = data?.icestats?.source?.[0]; 
+
+            if (source) {
+                listenersEl.textContent = source.listeners || "0"; 
+
+                const fullTitle = source.title || "Música Random"; 
+                if (fullTitle.includes(' - ')) {
+                    const parts = fullTitle.split(' - ');
+                    npSubtitle.textContent = parts[0] || "Artista"; 
+                    npTitle.textContent = parts[1] || fullTitle;   
+                } else {
+                    npTitle.textContent = fullTitle;
+                    npSubtitle.textContent = "Programa Actual / Música Random";
+                }
+            } else {
+                npTitle.textContent = "Sin señal / Fuera de aire";
+                npSubtitle.textContent = "Esperando la transmisión...";
+                listenersEl.textContent = "—";
+            }
+        })
+        .catch(e => {
+            console.error("Error al obtener metadatos:", e);
+            npTitle.textContent = "Error de Conexión";
+            npSubtitle.textContent = "No se pudo obtener la información de la canción";
+        });
+}
+
+
+// ===============================================
+// MANEJADOR DE EVENTOS
+// ===============================================
+
+playBtn.addEventListener("click", async () => {
+    if (audio.paused || audio.ended) {
+        try {
+            fadeIn(); 
+            statusEl.textContent = "Reproduciendo";
+            playBtn.textContent = "❚❚ Pausar";
+            playBtn.setAttribute("aria-pressed", "true");
+            
+            updateNowPlaying();
+            metadataInterval = setInterval(updateNowPlaying, 10000); 
+
+        } catch (e) {
+            statusEl.textContent = "Autoplay bloqueado. Presiona Reproducir.";
+            console.warn("Error al reproducir:", e);
+        }
+    } else {
+        fadeOut();
+    }
+});
+
+vol.addEventListener("input", () => {
+    audio.volume = Number(vol.value);
+});
+
+// Manejador de errores con retardo de 5 segundos
+audio.addEventListener("error", () => {
+    clearTimeout(reconnectTimeout); 
+    
+    statusEl.textContent = "Error de conexión. Reintentando en 5 segundos…";
+
+    reconnectTimeout = setTimeout(() => {
+        const bust = `${STREAM_URL}?t=${Date.now()}`;
+        audio.src = bust;
+        audio.load();
+        
+        if (playBtn.getAttribute("aria-pressed") === "true") {
+            statusEl.textContent = "Reconectando y reproduciendo...";
+            audio.play().catch(e => console.log("Error al intentar reproducir después de reconexión:", e));
+        }
+    }, 5000); 
+});
+
+
+// Inicialización
+npTitle.textContent = "Listo para reproducir";
+npSubtitle.textContent = "Presiona ▶︎ para comenzar";
+audio.volume = Number(vol.value); 
+updateNowPlaying();

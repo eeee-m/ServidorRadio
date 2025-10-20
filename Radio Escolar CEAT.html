@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Radio Escolar CEAT - Señal en Vivo | [Tu Ciudad]</title>
+  <meta name="description" content="Escucha Radio Escolar CEAT en vivo. Programación juvenil, noticias y cápsulas educativas del colegio en [Tu Ciudad]. Conectando la comunidad.">
+  
+  <link rel="stylesheet" href="./Radio Escolar CEAT_files/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      
+      <a href="https://www.ceat.cl/inicio/" target="_blank">
+        <img src="./Radio Escolar CEAT_files/ceat.png" alt="CEAT" class="logo">
+      </a>
+      
+      <h1 class="title">Radio Escolar CEAT</h1>
+      <p class="tagline">¡La voz del CEAT!</p>
+      
+      <img src="hi.gif" alt="Emoticono saludando con la mano" class="smiley-wave">
+
+    </div>
+  </header>
+
+  <main>
+    <section class="player-section">
+      <div class="container">
+        <div class="card player-card">
+          <div class="now">
+            <span class="live-dot"></span>
+            <span class="live-text">En vivo</span>
+          </div>
+
+          <h2 class="stream-title" id="np-title">Cargando...</h2>
+          <p class="np-small" id="np-subtitle">Obteniendo metadatos</p>
+          
+          <div id="pirate-gif-container" class="pirata-visible">
+              <a href="https://youtu.be/dQw4w9WgXcQ?si=5Q_KpgCrgKT2Y6hh" target="_blank">
+                <img src="pirate-dance.gif" alt="Pirata bailando">
+              </a>
+          </div>
+
+          <div class="controls">
+            <button id="playBtn" class="btn primary" aria-pressed="false" aria-label="Reproducir">
+              ▶︎ Reproducir
+            </button>
+
+            <label class="volume">
+              <span>Volumen</span>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1">
+            </label>
+          </div>
+
+          <div class="meta">
+            <div class="meta-item">
+              <strong>Estado:</strong> <span id="status">Detenido</span>
+            </div>
+            <div class="meta-item" id="listeners-wrap"> 
+              <strong>Oyentes:</strong> <span id="listeners">—</span>
+            </div>
+          </div>
+
+          <audio id="radio" preload="none" crossorigin="anonymous">
+            <source src="https://sonic-us.arkeo.cl/8516/stream" type="audio/mpeg">
+            Tu navegador no soporta audio HTML5.
+          </audio>
+
+          <p class="notice">
+            Si no se escucha, abre directamente <a href="https://sonic-us.arkeo.cl/8516/stream" target="_blank">este enlace</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule-section">
+      <div class="container">
+        <h2>Programación</h2>
+        
+        <div class="highlight-box" style="margin-bottom: 20px; padding: 15px; border: 2px solid var(--accent); border-radius: 8px; background-color: #FFFDD0;">
+            <p style="margin: 0; font-weight: 700; color: var(--accent);">🔥 PROGRAMA TOP DE LA SEMANA</p>
+            <p style="margin: 5px 0 0 0; font-size: 1.1em; color: #333;">
+                **El Ranking Escolar** - Jueves 17:00. ¡Vota por tu favorito en Instagram!
+            </p>
+        </div>
+
+        <div class="card">
+          <ul class="schedule">
+            <li><span>Miércoles 10 y jueves 11 de 08:00 a 15:30Hrs</span> Actividades &amp; Aniversario CEAT</li>
+            <li><span>08:00 - 09:30</span> Clases normales</li>
+            <li><span>09:30 - 15:30</span> Actividades- competencias- alianzas</li>
+            <li><span>Viernes 12</span> Fiesta de la chilenidad CEAT</li>
+            <li><span>18:00</span> Música Random</li>
+          </ul>
+          <p class="schedule-note">Programación aniversario</p>
+
+          <h3>Programación Semanal (Fuera de Eventos)</h3>
+          <ul class="schedule">
+              <li><span>Lunes 14:00 - 15:00</span> El Recreo Musical</li>
+              <li><span>Martes 08:00 - 09:00</span> Noticias CEAT y Comunidad</li>
+              <li><span>Miércoles 13:00 - 14:00</span> Cápsulas Educativas</li>
+              <li><span>Jueves 17:00 - 18:00</span> El Ranking Escolar</li>
+              <li><span>Viernes 14:00 - 15:00</span> Fin de Semana con Ritmo</li>
+          </ul>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container">
+        <h2>Contacto</h2>
+        <div class="card">
+          
+          <div class="contact-email-container">
+            <h3>Envía tus comentarios y saludos</h3>
+            <p>¿Quieres enviar un mensaje o pedir un temazo? Escríbenos a nuestro correo:</p>
+            
+            <div class="email-and-clippy">
+                <p style="margin-top: 10px; margin-bottom: 25px;">
+                    <a href="mailto:radio@ceat.cl" style="font-size: 1.1em; font-weight: 700;">radio@ceat.cl</a>
+                </p>
+                <img src="clippy-clippit.gif" alt="Clip de ayuda de Clippy" class="clippy-gif">
+            </div>
+          </div>
+          
+          <div class="ceat-link-message" style="clear: both;">
+            <h3>Conoce más del colegio</h3>
+            <p>
+                Visita la página oficial del CEAT para ver noticias, proyectos y más:
+            </p>
+            <p style="margin-top: 10px;">
+                <a href="https://www.ceat.cl/inicio/" target="_blank" style="font-size: 1.1em; font-weight: 700; color: var(--accent);">
+                    www.ceat.cl
+                </a>
+            </p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="social-section" style="padding: 20px 0;">
+      <div class="container">
+        <h2>Síguenos</h2>
+        <div class="card" style="display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap;">
+          
+          <a href="http://www.facebook.com/colegioceat" target="_blank" style="font-size: 1.1em; font-weight: 700; color: #4267B2;">
+            📘 Visita Facebook del CEAT
+          </a>
+
+          <a href="http://twitter.com/colegioceat" target="_blank" style="font-size: 1.1em; font-weight: 700; color: #000000;">
+            🐦 Visita Twitter/X del CEAT
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2025</span> Radio Escolar CEAT — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="./Radio Escolar CEAT_files/app.js.descarga"></script> 
+
+</body></html>
